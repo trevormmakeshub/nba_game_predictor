@@ -1,9 +1,9 @@
 split,bin,count,home_win_rate,calibrated,note
-in_sample,50-55,315,0.6126984126984127,yes,observed home-win rate is at least the bin floor
-in_sample,55-60,283,0.6784452296819788,yes,observed home-win rate is at least the bin floor
-in_sample,60-65,181,0.7513812154696132,yes,observed home-win rate is at least the bin floor
-in_sample,65-plus,130,0.8538461538461538,yes,observed home-win rate is at least the bin floor
-holdout,50-55,41,0.6097560975609756,yes,observed home-win rate is at least the bin floor
-holdout,55-60,44,0.6136363636363636,yes,observed home-win rate is at least the bin floor
-holdout,60-65,27,0.48148148148148145,no,observed home-win rate is below the bin floor
-holdout,65-plus,33,0.7272727272727273,yes,observed home-win rate is at least the bin floor
+in_sample,50-55,339,0.6283185840707964,yes,observed home-win rate is at least the bin floor
+in_sample,55-60,316,0.6455696202531646,yes,observed home-win rate is at least the bin floor
+in_sample,60-65,199,0.7788944723618091,yes,observed home-win rate is at least the bin floor
+in_sample,65-plus,129,0.8449612403100775,yes,observed home-win rate is at least the bin floor
+holdout,50-55,52,0.6153846153846154,yes,observed home-win rate is at least the bin floor
+holdout,55-60,66,0.5757575757575758,yes,observed home-win rate is at least the bin floor
+holdout,60-65,44,0.5909090909090909,no,observed home-win rate is below the bin floor
+holdout,65-plus,41,0.7560975609756098,yes,observed home-win rate is at least the bin floor

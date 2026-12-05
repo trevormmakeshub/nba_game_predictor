@@ -1152,6 +1152,7 @@ def main() -> None:
     current_rows = sum(row["season"] == 2026 and row["game_type"] == "REG" for row in completed)
     scored_next = sum(row.get("home_win_prob") is not None for row in upcoming)
     zero_scores = sum(row["away_score"] == 0 and row["home_score"] == 0 for row in completed)
+    accuracy_text = "not computed" if accuracy is None else f"{accuracy:.4f}"
     README_PATH.write_text(
         "# NBA Game Predictor 2026\n\n"
         f"Completed games run from {min_date} through {max_date}. "
@@ -1160,14 +1161,20 @@ def main() -> None:
         "the upcoming schedule and venues. Team abbreviations follow stats.nba.com. "
         "A sportsbook is not called. Refresh is manual. This does not price a bet.\n\n"
         "Run `python scripts/refresh_today.py` during the season. "
-        f"The script keeps results through its as-of date, {AS_OF.isoformat()}.\n\n"
+        f"The script keeps results through its as-of date, {AS_OF.isoformat()}. "
+        "Run `python scripts/validate_artifacts.py` after a refresh.\n\n"
+        f"Last refresh {AS_OF.isoformat()}. Training rows {len(scored)}. "
+        f"In-sample accuracy {'not computed' if in_sample is None else f'{in_sample:.4f}'}. "
+        f"Holdout accuracy from {HOLDOUT_START.isoformat()} is {accuracy_text} "
+        f"on {hold_test} test games after {hold_train} earlier games. "
+        "Recent form and the points blend are used only when they improve that holdout. "
+        "This does not price a bet.\n\n"
         "Output files use the same seeds columns as nfl_game_predictor: "
         "date, away, home, home_win_prob, predicted_points, spread_line, total_line, lean, line. "
         "spread_line and total_line are blank. The line column says this is not a bet.\n",
         encoding="utf-8",
         newline="\n",
     )
-    accuracy_text = "not computed" if accuracy is None else f"{accuracy:.4f}"
     NOTES_PATH.write_text(
         "Run python scripts/refresh_today.py during the season. It does not run on a timer.\n\n"
         "Completed scores are team rows from stats.nba.com leaguegamefinder. "
